@@ -1,0 +1,130 @@
+/* --- 1. CSS VARIABLES & RESET --- */
+:root {
+  --bg-body: #121212;
+  --bg-calc: #202020;
+  --screen-bg: #292929;
+  --text-main: #ffffff;
+  --text-secondary: #a5a5a5;
+  --btn-num: #3a3a3a;
+  --btn-op: #ff9f0a; /* iPhone Orange */
+  --btn-func: #5c5c5c; /* Light Gray */
+  --btn-hover: rgba(255, 255, 255, 0.1);
+  --danger: #ff453a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  -webkit-tap-highlight-color: transparent; /* Remove mobile tap blue box */
+}
+
+body {
+  background-color: var(--bg-body);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+}
+
+/* --- 2. CALCULATOR CONTAINER --- */
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: minmax(120px, auto) repeat(5, 75px);
+  gap: 12px;
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--bg-calc);
+  padding: 20px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 3. DISPLAY SCREEN --- */
+.output {
+  grid-column: 1 / -1;
+  background-color: var(--screen-bg);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 20px;
+  word-wrap: break-word;
+  word-break: break-all;
+  margin-bottom: 10px;
+  border: 1px solid #333;
+}
+
+.previous-operand {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  min-height: 24px;
+}
+
+.current-operand {
+  color: var(--text-main);
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+/* --- 4. BUTTON STYLING --- */
+button {
+  cursor: pointer;
+  font-size: 1.5rem;
+  border: none;
+  outline: none;
+  border-radius: 18px;
+  background-color: var(--btn-num);
+  color: var(--text-main);
+  transition: transform 0.1s, filter 0.2s;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+button:active,
+button.active-key {
+  transform: translateY(2px);
+  filter: brightness(1.2);
+  box-shadow: none;
+}
+
+/* Special Button Colors */
+.span-two {
+  grid-column: span 2;
+}
+
+.btn-op {
+  background-color: var(--btn-op);
+  color: white;
+  font-weight: bold;
+}
+
+.btn-func {
+  background-color: var(--btn-func);
+  color: white;
+}
+
+.btn-ac {
+  background-color: var(--danger);
+  color: white;
+}
+
+/* --- 5. RESPONSIVE --- */
+@media (max-width: 400px) {
+  .calculator-grid {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    grid-template-rows: minmax(100px, auto) repeat(5, 1fr);
+  }
+  button {
+    border-radius: 0;
+    margin: 2px;
+  }
+  .output {
+    border-radius: 0;
+  }
+}

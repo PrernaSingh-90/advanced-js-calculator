@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://cdn-icons-png.freepik.com/512/1011/1011863.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Advanced JS Calculator</title>
+</head>
+<body>
+
+    <div class="calculator-grid">
+        <!-- Display Section -->
+         <div class="output">
+            <div data-previous-operand class="previous-operand"></div>
+            <div data-current-operand class="current-operand">0</div>
+         </div>
+
+         <!-- Row 1 -->
+          <button data-action="all-clear" class="span-two btn-ac">AC</button>
+          <button data-action="delete" class="btn-func">C</button>
+          <button data-operation class="btn-op">÷</button>
+
+          <!-- Row 2 -->
+           <button data-number>7</button>
+           <button data-number>8</button>
+           <button data-number>9</button>
+           <button data-operation class="btn-op">×</button>
+
+           <!-- Row 3 -->
+           <button data-number>4</button>
+           <button data-number>5</button>
+           <button data-number>6</button>
+           <button data-operation class="btn-op">−</button>
+
+           <!-- Row 4 -->
+           <button data-number>1</button>
+           <button data-number>2</button>
+           <button data-number>3</button>
+           <button data-operation class="btn-op">+</button>
+
+           <!-- Row 5 -->
+           <button data-number>.</button>
+           <button data-number>0</button>
+           <button data-action="calculate" class="span-two btn-op">=</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
