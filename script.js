@@ -1,14 +1,10 @@
- /** 
-     * STRUCTURE & STATE MANAGEMENT 
-     * We use a single 'calculator' object to manage state.
- */
 
  const calculator = {
      currentOperand: '0',
      previousOperand: '',
      operation: undefined,
      history: '',
-     shouldResetScreen: false, // flag: true after pressing '='
+     shouldResetScreen: false, 
      isError: false,
  };
 
@@ -17,19 +13,17 @@ const prevDisplay = document.querySelector('[data-previous-operand]');
 const currDisplay = document.querySelector('[data-current-operand]');
 const buttons = document.querySelectorAll('button');
 
-// 1. CORE FUNCTIONS
-//  Handle Numbers & Decimals
  function appendNumber(number) {
     if(calculator.isError) return;
 
-     // Reset screen if we just finished a calculation
+    
     if(calculator.shouldResetScreen) {
         calculator.currentOperand = '';
         calculator.shouldResetScreen = false;
         calculator.history = '';
     }
 
-    // Rule: Only one decimal allowed
+    
     if(number === '.' && calculator.currentOperand.includes('.')) return;
 
     // Rule: Prevent multiple leading zeros (e.g. 0005)
